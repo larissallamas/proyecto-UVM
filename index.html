@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raíces de Oportunidad | Fin de la Pobreza (ODS 1)</title>
+  <meta name="description" content="Proyecto social sin fines de lucro alineado al ODS 1: Fin de la pobreza. Ayudar no es lástima, es compartir oportunidades." />
+
+  <!-- Tipografías Google Fonts: Fraunces (calidez editorial) + Plus Jakarta Sans (legibilidad limpia) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              DEFAULT: '#2D5A27',
+              dark: '#1F3F1B',
+              light: '#3D7A37',
+              soft: '#EBF3EA',
+            },
+            sand: {
+              DEFAULT: '#F5F1E8',
+              light: '#FBF8F1',
+              border: '#E5DEC9',
+            },
+            terracotta: {
+              DEFAULT: '#D96B43',
+              hover: '#C05832',
+              soft: '#FCEEE9',
+            },
+            ink: {
+              DEFAULT: '#1E2923',
+              muted: '#4B5B52',
+            }
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(45, 90, 39, 0.08)',
+            card: '0 4px 20px -2px rgba(30, 41, 35, 0.05)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos base y textura sutil de papel cálido */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #1E2923;
+      background-color: #FFFFFF;
+    }
+    h1, h2, h3, .font-editorial {
+      font-family: 'Fraunces', serif;
+    }
+    .paper-texture {
+      background-color: #F5F1E8;
+      background-image: radial-gradient(rgba(45, 90, 39, 0.055) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+    /* Animación suave para elementos interactivos */
+    .card-lift {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px -12px rgba(45, 90, 39, 0.14);
+    }
+    /* Animaciones suaves para las siluetas femeninas del equipo */
+    @keyframes avatarFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+    @keyframes avatarHeadTilt {
+      0%, 100% {
+        transform: rotate(0deg);
+      }
+      50% {
+        transform: rotate(2.2deg);
+      }
+    }
+    .team-avatar-wrapper {
+      animation: avatarFloat 4.4s ease-in-out infinite;
+    }
+    .team-card:nth-child(2) .team-avatar-wrapper {
+      animation-delay: 0.6s;
+    }
+    .team-card:nth-child(3) .team-avatar-wrapper {
+      animation-delay: 1.2s;
+    }
+    .team-card:nth-child(4) .team-avatar-wrapper {
+      animation-delay: 1.8s;
+    }
+    .avatar-head-group {
+      transform-origin: 50px 52px;
+      animation: avatarHeadTilt 5.2s ease-in-out infinite;
+    }
+    .team-card:hover .team-avatar-wrapper {
+      transform: scale(1.06);
+      transition: transform 0.3s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-forest-soft selection:text-forest-dark">
+
+  <!-- =====================================================================
+       BARRA SUPERIOR DE SIMULACIÓN & MOODBOARD MULTIMEDIA (PARA PRESENTACIÓN)
+       Permite alternar entre el Sitio Web Final y el Panel Moodboard/Multimedia,
+       además de descargar el código fuente listo para entrega.
+       ===================================================================== -->
+  <div class="bg-forest-dark text-white text-xs sm:text-sm py-2.5 px-4 border-b border-forest sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-terracotta animate-pulse"></span>
+        <span class="font-medium tracking-wide">Simulación Interactiva · Proyecto ODS 1: Fin de la pobreza</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-view-site" onclick="switchView('site')" class="px-3 py-1 rounded-full bg-white text-forest-dark font-semibold transition cursor-pointer">
+          Sitio Web Completo
+        </button>
+        <button id="btn-view-moodboard" onclick="switchView('moodboard')" class="px-3 py-1 rounded-full bg-forest text-white/90 hover:bg-forest-light font-medium transition cursor-pointer">
+          Panel Moodboard &amp; Multimedia
+        </button>
+        <button onclick="downloadCode()" title="Descargar archivo HTML listo para abrir en navegador" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-terracotta hover:bg-terracotta-hover text-white font-semibold transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+          Descargar HTML
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VISTA A: PANEL MOODBOARD, PALETA, TIPOGRAFÍA Y ACTIVOS MULTIMEDIA
+       ===================================================================== -->
+  <section id="moodboard-panel" class="hidden paper-texture min-h-screen py-12 px-4 sm:px-6 lg:px-8 border-b border-sand-border">
+    <div class="max-w-6xl mx-auto space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-sand-border pb-6">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-forest bg-forest-soft px-3 py-1 rounded-full mb-3">Guía Visual &amp; Ecosistema Multimedia</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-ink">Moodboard: Raíces de Oportunidad</h2>
+          <p class="text-ink-muted mt-2 max-w-2xl">Identidad cálida, humana y transparente diseñada para inspirar solidaridad activa, esperanza y protagonismo comunitario.</p>
+        </div>
+        <button onclick="switchView('site')" class="self-start md:self-auto px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracotta-hover text-white font-semibold shadow-sm transition cursor-pointer">
+          Volver a la simulación web →
+        </button>
+      </div>
+
+      <!-- 1. Paleta Cromática Oficial -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-card border border-sand-border">
+        <h3 class="text-xl font-bold text-ink mb-4">1. Paleta de Color y Psicología Emocional</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="rounded-xl overflow-hidden border border-sand-border">
+            <div class="h-24 bg-[#2D5A27] flex items-end p-3 text-white font-mono text-xs">#2D5A27</div>
+            <div class="p-4 bg-white">
+              <p class="font-bold text-ink">Verde Bosque (Principal)</p>
+              <p class="text-xs text-ink-muted mt-1">Esperanza, crecimiento sostenible, dignidad y confianza institucional.</p>
+            </div>
+          </div>
+          <div class="rounded-xl overflow-hidden border border-sand-border">
+            <div class="h-24 bg-[#F5F1E8] flex items-end p-3 text-ink font-mono text-xs border-b border-sand-border">#F5F1E8</div>
+            <div class="p-4 bg-white">
+              <p class="font-bold text-ink">Beige Arena (Fondo Cálido)</p>
+              <p class="text-xs text-ink-muted mt-1">Cercanía humana, calma visual y sensación de hogar comunitario.</p>
+            </div>
+          </div>
+          <div class="rounded-xl overflow-hidden border border-sand-border">
+            <div class="h-24 bg-[#FFFFFF] flex items-end p-3 text-ink font-mono text-xs border-b border-sand-border">#FFFFFF</div>
+            <div class="p-4 bg-white">
+              <p class="font-bold text-ink">Blanco Puro (Superficies)</p>
+              <p class="text-xs text-ink-muted mt-1">Limpieza, claridad en la información y transparencia absoluta.</p>
+            </div>
+          </div>
+          <div class="rounded-xl overflow-hidden border border-sand-border">
+            <div class="h-24 bg-[#D96B43] flex items-end p-3 text-white font-mono text-xs">#D96B43</div>
+            <div class="p-4 bg-white">
+              <p class="font-bold text-ink">Terracota (Acento Exclusivo)</p>
+              <p class="text-xs text-ink-muted mt-1">Reservado únicamente para botones de acción (Donar / Voluntariado).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Tipografía, Iconografía y Fotografía Digna -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-card border border-sand-border space-y-5">
+          <h3 class="text-xl font-bold text-ink">2. Sistema Tipográfico e Iconografía</h3>
+          <div class="p-4 rounded-xl bg-sand-light border border-sand-border">
+            <span class="text-xs uppercase tracking-wider text-forest font-semibold">Títulos · Fraunces Serif</span>
+            <p class="font-editorial text-2xl sm:text-3xl font-bold text-ink mt-1">Ayudar no es lástima, es compartir oportunidades.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-sand-light border border-sand-border">
+            <span class="text-xs uppercase tracking-wider text-forest font-semibold">Cuerpo y UI · Plus Jakarta Sans</span>
+            <p class="text-sm text-ink-muted mt-1 leading-relaxed">Texto limpio, cercano y sin tecnicismos, con alto contraste (WCAG AA+) para una lectura cómoda en teléfonos móviles y computadoras.</p>
+          </div>
+          <div class="flex items-center gap-4 pt-2">
+            <span class="text-xs font-semibold text-ink-muted">Íconos de línea sencilla (1.75px):</span>
+            <div class="flex gap-3 text-forest">
+              <span class="p-2.5 rounded-lg bg-forest-soft"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></span>
+              <span class="p-2.5 rounded-lg bg-forest-soft"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></span>
+              <span class="p-2.5 rounded-lg bg-forest-soft"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+              <span class="p-2.5 rounded-lg bg-forest-soft"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Curaduría Fotográfica y Multimedia -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-card border border-sand-border space-y-4">
+          <h3 class="text-xl font-bold text-ink">3. Dirección Fotográfica &amp; Multimedia</h3>
+          <p class="text-sm text-ink-muted">Enfoque de dignidad y colaboración horizontal: cero imágenes dramáticas; prioridad a talleres, mentorías entre pares y aprendizaje digital.</p>
+          <div class="grid grid-cols-3 gap-3 pt-1">
+            <div class="space-y-1.5">
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/500x360/2D5A27/FFFFFF?text=Talleres+Colaborativos'" alt="Personas jóvenes y adultas aprendiendo juntas alrededor de una mesa con computadoras" class="w-full h-24 object-cover rounded-xl" />
+              <p class="text-[11px] font-medium text-ink-muted">Capacitación laboral</p>
+            </div>
+            <div class="space-y-1.5">
+              <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/500x360/D96B43/FFFFFF?text=Asesoria+CV'" alt="Mujer sonriendo con confianza durante una sesión de orientación profesional" class="w-full h-24 object-cover rounded-xl" />
+              <p class="text-[11px] font-medium text-ink-muted">Protagonismo y empleo</p>
+            </div>
+            <div class="space-y-1.5">
+              <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/500x360/3D7A37/FFFFFF?text=Banco+de+Tiempo'" alt="Voluntarios organizando cajas de alimentos y útiles escolares en comunidad" class="w-full h-24 object-cover rounded-xl" />
+              <p class="text-[11px] font-medium text-ink-muted">Apoyo comunitario</p>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-forest-soft/70 border border-forest/20 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-forest-dark">Cápsula Audiovisual &amp; Gráficas Interactivas</p>
+              <p class="text-xs text-ink-muted">Incluye video modal explicativo, barras de progreso de impacto y gráfica de transparencia.</p>
+            </div>
+            <button onclick="openVideoModal()" class="px-3 py-1.5 rounded-lg bg-forest text-white text-xs font-semibold hover:bg-forest-dark transition cursor-pointer">
+              ▶ Probar Video
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VISTA B: SIMULACIÓN COMPLETA DE LA PÁGINA WEB (9 SECCIONES)
+       ===================================================================== -->
+  <div id="website-simulation">
+
+    <!-- NAVEGACIÓN PRINCIPAL (POCOS ELEMENTOS, LIMPIA Y RESPONSIVA) -->
+    <!-- CAMBIO DE CONTENIDO: Modifica aquí el nombre del proyecto o los enlaces del menú -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-sand-border sticky top-[41px] z-40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
+        <!-- Logotipo con ícono sencillo de línea -->
+        <a href="#portada" class="flex items-center gap-2.5 group focus:outline-none">
+          <span class="w-10 h-10 rounded-xl bg-forest text-white flex items-center justify-center shadow-sm group-hover:bg-forest-dark transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-9m0 0c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6zm0 0c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6z"/>
+            </svg>
+          </span>
+          <div>
+            <span class="font-editorial font-bold text-lg text-ink block leading-none">Raíces de Oportunidad</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-forest">ODS 1 · Fin de la pobreza</span>
+          </div>
+        </a>
+
+        <!-- Enlaces de navegación escritorio -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ink-muted" aria-label="Navegación principal">
+          <a href="#proposito" class="hover:text-forest transition">Propósito</a>
+          <a href="#como-ayudamos" class="hover:text-forest transition">Cómo ayudamos</a>
+          <a href="#como-funciona" class="hover:text-forest transition">Cómo funciona</a>
+          <a href="#transparencia" class="hover:text-forest transition">Transparencia</a>
+          <a href="#sumate" class="hover:text-forest transition">Súmate</a>
+        </nav>
+
+        <!-- Botón de acción principal en terracota -->
+        <div class="flex items-center gap-3">
+          <a href="#sumate" onclick="selectTab('donar')" class="px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracotta-hover text-white text-sm font-semibold shadow-sm transition">
+            Donar
+          </a>
+          <!-- Botón menú móvil -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-ink hover:bg-sand transition cursor-pointer" aria-label="Abrir menú de navegación">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menú desplegable para celular -->
+      <div id="mobile-menu" class="hidden md:hidden bg-sand-light border-t border-sand-border px-4 py-4 space-y-2.5 text-sm font-medium">
+        <a href="#proposito" onclick="toggleMobileMenu()" class="block py-1.5 text-ink hover:text-forest">Propósito</a>
+        <a href="#como-ayudamos" onclick="toggleMobileMenu()" class="block py-1.5 text-ink hover:text-forest">Cómo ayudamos</a>
+        <a href="#como-funciona" onclick="toggleMobileMenu()" class="block py-1.5 text-ink hover:text-forest">Cómo funciona</a>
+        <a href="#transparencia" onclick="toggleMobileMenu()" class="block py-1.5 text-ink hover:text-forest">Transparencia</a>
+        <a href="#sumate" onclick="toggleMobileMenu()" class="block py-1.5 text-terracotta font-semibold">Súmate hoy</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- =================================================================
+           SECCIÓN 1: PORTADA (HERO)
+           Título con fuerza, una línea explicativa y dos botones:
+           "Donar" y "Quiero ser voluntario".
+           ================================================================= -->
+      <section id="portada" class="paper-texture pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8 border-b border-sand-border">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Columna de texto -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-sand-border text-xs font-semibold text-forest shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-forest"></span>
+              Iniciativa comunitaria sin fines de lucro · ODS 1
+            </div>
+
+            <!-- CAMBIO DE CONTENIDO: Título principal de la portada -->
+            <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-bold text-ink leading-[1.12] tracking-tight">
+              Ayudar no es lástima, es <span class="text-forest underline decoration-terracotta/50 decoration-4 underline-offset-8">compartir oportunidades</span>.
+            </h1>
+
+            <!-- CAMBIO DE CONTENIDO: Una línea que explica qué hace el proyecto -->
+            <p class="text-lg sm:text-xl text-ink-muted leading-relaxed max-w-2xl">
+              Conectamos a familias de nuestra comunidad con capacitación laboral, herramientas digitales, banco de tiempo y apoyo básico para impulsar su propio desarrollo.
+            </p>
+
+            <!-- Dos botones de acción principales -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              <a href="#sumate" onclick="selectTab('donar')" class="px-7 py-3.5 rounded-full bg-terracotta hover:bg-terracotta-hover text-white font-semibold text-center shadow-soft transition">
+                Donar
+              </a>
+              <a href="#sumate" onclick="selectTab('voluntario')" class="px-7 py-3.5 rounded-full bg-white hover:bg-forest-soft text-forest-dark border-2 border-forest font-semibold text-center transition">
+                Quiero ser voluntario
+              </a>
+            </div>
+
+            <!-- Micro-indicadores de confianza -->
+            <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-ink-muted">
+              <span class="flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-forest" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                100% transparente y local
+              </span>
+              <span class="flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-forest" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                Intercambio de habilidades
+              </span>
+              <span class="flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-forest" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                Sin intermediarios
+              </span>
+            </div>
+          </div>
+
+          <!-- Columna Multimedia: Fotografía digna + Botón de Cápsula de Video -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl overflow-hidden bg-white p-2.5 shadow-soft border border-sand-border">
+              <!-- CAMBIO DE IMAGEN: Reemplaza la URL por una fotografía real de tu comunidad -->
+              <img
+                src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=85"
+                onerror="this.src='https://placehold.co/800x680/2D5A27/FFFFFF?text=Comunidad+Aprendiendo+Junta'"
+                alt="Dos mujeres sonriendo mientras revisan juntas un proyecto en una computadora portátil durante un taller comunitario"
+                class="w-full h-[340px] sm:h-[400px] object-cover rounded-2xl"
+              />
+              <!-- Tarjeta flotante multimedia (Video cápsula) -->
+              <div class="mt-3 p-4 rounded-2xl bg-sand-light flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-forest">Conoce el proyecto en 45 seg</p>
+                  <p class="text-sm font-medium text-ink">Cómo funciona nuestro banco de tiempo</p>
+                </div>
+                <button onclick="openVideoModal()" class="shrink-0 w-11 h-11 rounded-full bg-terracotta hover:bg-terracotta-hover text-white flex items-center justify-center shadow transition cursor-pointer" aria-label="Reproducir video informativo del proyecto">
+                  <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SECCIÓN 2: NUESTRO PROPÓSITO
+           Qué es el proyecto y por qué existe, en tres párrafos breves.
+           ================================================================= -->
+      <section id="proposito" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-4xl mx-auto text-center space-y-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-forest bg-forest-soft px-3.5 py-1.5 rounded-full">
+            Nuestro propósito
+          </span>
+          <!-- CAMBIO DE CONTENIDO: Título y 3 párrafos breves -->
+          <h2 class="text-3xl sm:text-4xl font-bold text-ink leading-tight">
+            Creemos en el talento de las personas, no en la caridad pasiva
+          </h2>
+
+          <div class="space-y-4 text-base sm:text-lg text-ink-muted leading-relaxed text-left sm:text-center pt-2">
+            <p>
+              <strong class="text-ink font-semibold">Raíces de Oportunidad</strong> es una iniciativa social sin fines de lucro alineada con el Objetivo de Desarrollo Sostenible 1 (Fin de la pobreza). Nacimos al observar que muchas familias de nuestra localidad tienen ganas de salir adelante, pero enfrentan barreras para acceder a herramientas digitales, preparación laboral o redes de apoyo confiables.
+            </p>
+            <p>
+              Sabemos que cubrir una necesidad urgente con alimentos, ropa o útiles escolares es un primer paso valioso, pero la verdadera transformación ocurre cuando una persona adquiere nuevas habilidades para conseguir un empleo digno o iniciar su propio emprendimiento.
+            </p>
+            <p>
+              Por eso funcionamos como un puente horizontal: reunimos a vecinos, estudiantes y profesionistas que comparten su tiempo y conocimientos con quienes buscan abrirse camino, demostrando que toda persona tiene algo valioso que aprender y algo valioso que enseñar.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SECCIÓN 3: CÓMO AYUDAMOS
+           Tarjetas con los cuatro frentes: donaciones, capacitación laboral,
+           alfabetización digital y banco de tiempo.
+           ================================================================= -->
+      <section id="como-ayudamos" class="paper-texture py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-y border-sand-border">
+        <div class="max-w-6xl mx-auto space-y-12">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-forest bg-white px-3.5 py-1.5 rounded-full border border-sand-border">
+              Cómo ayudamos
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-ink mt-4">
+              Cuatro frentes para impulsar la autonomía
+            </h2>
+            <p class="text-ink-muted mt-3 text-base sm:text-lg">
+              Combinamos respaldo inmediato con herramientas prácticas para construir estabilidad a largo plazo.
+            </p>
+          </div>
+
+          <!-- Grid de 4 tarjetas -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Frente 1: Donaciones -->
+            <article class="bg-white rounded-2xl p-6 shadow-card border border-sand-border card-lift flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-forest-soft text-forest flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                  </svg>
+                </div>
+                <h3 class="text-xl font-bold text-ink">Donaciones con sentido</h3>
+                <p class="text-sm text-ink-muted leading-relaxed">
+                  Recibimos y entregamos de forma organizada ropa en buen estado, despensas básicas y útiles escolares para aliviar gastos urgentes del hogar.
+                </p>
+              </div>
+              <a href="#sumate" onclick="selectTab('donar')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-terracotta hover:text-terracotta-hover mt-6">
+                Aportar recursos <span>→</span>
+              </a>
+            </article>
+
+            <!-- Frente 2: Capacitación laboral y CV -->
+            <article class="bg-white rounded-2xl p-6 shadow-card border border-sand-border card-lift flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-forest-soft text-forest flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                  </svg>
+                </div>
+                <h3 class="text-xl font-bold text-ink">Capacitación y creación de CV</h3>
+                <p class="text-sm text-ink-muted leading-relaxed">
+                  Talleres prácticos de oficios, emprendimiento básico, preparación para entrevistas y acompañamiento paso a paso para redactar un currículum claro.
+                </p>
+              </div>
+              <a href="#sumate" onclick="selectTab('voluntario')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-terracotta hover:text-terracotta-hover mt-6">
+                Conocer los talleres <span>→</span>
+              </a>
+            </article>
+
+            <!-- Frente 3: Alfabetización digital y asesoría -->
+            <article class="bg-white rounded-2xl p-6 shadow-card border border-sand-border card-lift flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-forest-soft text-forest flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                </div>
+                <h3 class="text-xl font-bold text-ink">Alfabetización digital y asesoría</h3>
+                <p class="text-sm text-ink-muted leading-relaxed">
+                  Enseñamos uso básico de computadora, correo electrónico, búsqueda de empleo en línea y brindamos asesoría gratuita financiera o legal inicial.
+                </p>
+              </div>
+              <a href="#sumate" onclick="selectTab('voluntario')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-terracotta hover:text-terracotta-hover mt-6">
+                Solicitar asesoría <span>→</span>
+              </a>
+            </article>
+
+            <!-- Frente 4: Banco de tiempo -->
+            <article class="bg-white rounded-2xl p-6 shadow-card border border-sand-border card-lift flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-forest-soft text-forest flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                </div>
+                <h3 class="text-xl font-bold text-ink">Banco de tiempo comunitario</h3>
+                <p class="text-sm text-ink-muted leading-relaxed">
+                  Un espacio donde la moneda es el tiempo: voluntarios enseñan idiomas, computación o contabilidad, y la comunidad comparte sus propios saberes.
+                </p>
+              </div>
+              <a href="#sumate" onclick="selectTab('voluntario')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-terracotta hover:text-terracotta-hover mt-6">
+                Unirme al banco <span>→</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SECCIÓN 4: A QUIÉN APOYAMOS
+           El perfil de las personas y familias, tratadas con dignidad.
+           ================================================================= -->
+      <section id="a-quien-apoyamos" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Fotografía digna de aprendizaje y trabajo -->
+          <div class="lg:col-span-5 order-2 lg:order-1">
+            <div class="rounded-3xl overflow-hidden shadow-soft border border-sand-border bg-sand-light p-2.5">
+              <!-- CAMBIO DE IMAGEN: Reemplaza con foto real de participantes en talleres -->
+              <img
+                src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=85"
+                onerror="this.src='https://placehold.co/800x720/3D7A37/FFFFFF?text=Protagonistas+de+su+Desarrollo'"
+                alt="Grupo de personas dialogando con entusiasmo durante una sesión de intercambio de habilidades"
+                class="w-full h-[350px] object-cover rounded-2xl"
+              />
+            </div>
+          </div>
+
+          <!-- Perfiles tratados con dignidad y protagonismo -->
+          <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-forest bg-forest-soft px-3.5 py-1.5 rounded-full">
+              A quién apoyamos
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-ink leading-tight">
+              Personas con metas claras que buscan un impulso justo
+            </h2>
+            <p class="text-ink-muted text-base sm:text-lg leading-relaxed">
+              No vemos carencias; vemos capacidades listas para crecer. Trabajamos hombro a hombro con vecinos y familias de nuestra comunidad que desean fortalecer su economía y autonomía:
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-sand-light border border-sand-border">
+                <h3 class="font-bold text-ink text-lg">Jefas y jefes de familia</h3>
+                <p class="text-sm text-ink-muted mt-1">Que buscan mejorar sus ingresos mediante nuevos oficios, administración del hogar o respaldo escolar para sus hijos.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-sand-light border border-sand-border">
+                <h3 class="font-bold text-ink text-lg">Jóvenes en busca de empleo</h3>
+                <p class="text-sm text-ink-muted mt-1">Que necesitan armar su primer currículum, practicar entrevistas y desarrollar habilidades digitales solicitadas.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-sand-light border border-sand-border">
+                <h3 class="font-bold text-ink text-lg">Personas adultas mayores</h3>
+                <p class="text-sm text-ink-muted mt-1">Que desean aprender a usar herramientas digitales básicas o compartir sus oficios tradicionales en el banco de tiempo.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-sand-light border border-sand-border">
+                <h3 class="font-bold text-ink text-lg">Emprendedores locales</h3>
+                <p class="text-sm text-ink-muted mt-1">Personas con pequeños proyectos de venta o servicios que requieren asesoría básica para organizar sus cuentas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SECCIÓN 5: CÓMO FUNCIONA
+           Pasos numerados para donar/ser voluntario y para recibir apoyo.
+           ================================================================= -->
+      <section id="como-funciona" class="paper-texture py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-y border-sand-border">
+        <div class="max-w-6xl mx-auto space-y-12">
+          <div class="text-center max-w-2xl mx-auto">
+            <span class="text-xs font-bold uppercase tracking-widest text-forest bg-white px-3.5 py-1.5 rounded-full border border-sand-border">
+              Cómo funciona
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-ink mt-4">
+              Un proceso claro, cercano y sin burocracia
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Ruta A: Para Donantes y Voluntarios -->
+            <div class="bg-white rounded-3xl p-7 sm:p-9 shadow-card border border-sand-border space-y-6">
+              <div class="flex items-center justify-between border-b border-sand-border pb-4">
+                <h3 class="text-2xl font-bold text-ink">Si quieres donar o ser voluntario</h3>
+                <span class="px-3 py-1 rounded-full bg-terracotta-soft text-terracotta text-xs font-bold">Aliados</span>
+              </div>
+
+              <ol class="space-y-5">
+                <li class="flex gap-4">
+                  <span class="shrink-0 w-8 h-8 rounded-full bg-forest text-white font-bold text-sm flex items-center justify-center">1</span>
+                  <div>
+                    <h4 class="font-bold text-ink">Elige tu forma de sumar</h4>
+                    <p class="text-sm text-ink-muted mt-0.5">Define si deseas entregar despensa, ropa o útiles, o si prefieres ofrecer horas en talleres de CV, cómputo u oficios.</p>
+                  </div>
+                </li>
+                <li class="flex gap-4">
+                  <span class="shrink-0 w-8 h-8 rounded-full bg-forest text-white font-bold text-sm flex items-center justify-center">2</span>
+                  <div>
+                    <h4 class="font-bold text-ink">Regístrate en el formulario</h4>
+                    <p class="text-sm text-ink-muted mt-0.5">Completa tus datos de contacto y disponibilidad en la sección "Súmate" de esta misma página.</p>
+                  </div>
+                </li>
+                <li class="flex gap-4">
+                  <span class="shrink-0 w-8 h-8 rounded-full bg-forest text-white font-bold text-sm flex items-center justify-center">3</span>
+                  <div>
+                    <h4 class="font-bold text-ink">Coordina y recibe reporte</h4>
+                    <p class="text-sm text-ink-muted mt-0.5">Acordamos el punto de entrega o el horario de tu sesión y te compartimos evidencia transparente del impacto logrado.</p>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="pt-2">
+                <a href="#sumate" onclick="selectTab('donar')" class="inline-block px-6 py-3 rounded-full bg-terracotta hover:bg-terracotta-hover text-white text-sm font-semibold transition">
+                  Registrar mi apoyo
+                </a>
+              </div>
+            </div>
+
+            <!-- Ruta B: Para Personas que buscan apoyo u oportunidades -->
+            <div class="bg-white rounded-3xl p-7 sm:p-9 shadow-card border border-sand-border space-y-6">
+              <div class="flex items-center justify-between border-b border-sand-border pb-4">
+                <h3 class="text-2xl font-bold text-ink">Si buscas capacitación o apoyo</h3>
+                <span class="px-3 py-1 rounded-full bg-forest-soft text-forest text-xs font-bold">Comunidad</span>
+              </div>
+
+              <ol class="space-y-5">
+                <li class="flex gap-4">
+                  <span class="shrink-0 w-8 h-8 rounded-full bg-forest text-white font-bold text-sm flex items-center justify-center">1</span>
+                  <div>
+                    <h4 class="font-bold text-ink">Cuéntanos qué necesitas</h4>
+                    <p class="text-sm text-ink-muted mt-0.5">Escríbenos o acércate sin requisitos complejos para indicar si buscas talleres laborales, ayuda con tu CV o insumos básicos.</p>
+                  </div>
+                </li>
+                <li class="flex gap-4">
+                  <span class="shrink-0 w-8 h-8 rounded-full bg-forest text-white font-bold text-sm flex items-center justify-center">2</span>
+                  <div>
+                    <h4 class="font-bold text-ink">Armamos tu ruta personalizada</h4>
+                    <p class="text-sm text-ink-muted mt-0.5">Te conectamos con los horarios de alfabetización digital, asesoría gratuita o entrega de recursos disponibles.</p>
+                  </div>
+                </li>
+                <li class="flex gap-4">
+                  <span class="shrink-0 w-8 h-8 rounded-full bg-forest text-white font-bold text-sm flex items-center justify-center">3</span>
+                  <div>
+                    <h4 class="font-bold text-ink">Participa en el banco de tiempo</h4>
+                    <p class="text-sm text-ink-muted mt-0.5">Si lo deseas, puedes intercambiar algún conocimiento propio con otros vecinos, fortaleciendo la red comunitaria.</p>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="pt-2">
+                <a href="#sumate" onclick="selectTab('voluntario')" class="inline-block px-6 py-3 rounded-full bg-forest hover:bg-forest-dark text-white text-sm font-semibold transition">
+                  Solicitar información
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SECCIÓN 6: IMPACTO
+           Cifras o testimonios con marcadores visibles "[cifra por confirmar]"
+           y nota aclaratoria de actualización periódica.
+           ================================================================= -->
+      <section id="impacto" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-6xl mx-auto space-y-12">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-forest bg-forest-soft px-3.5 py-1.5 rounded-full">
+                Nuestro impacto
+              </span>
+              <h2 class="text-3xl sm:text-4xl font-bold text-ink mt-4">
+                Avances que construimos juntos
+          <!-- Tarjetas de métricas con integración orgánica y discreta -->
+          <!-- EDITABLE: Sustituye los valores cuando el equipo valide los cortes reales -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 rounded-2xl bg-sand-light border border-sand-border space-y-3">
+              <p class="text-xs font-bold uppercase tracking-wider text-forest">Familias acompañadas</p>
+              <!-- EDITABLE: Cifra de familias acompañadas -->
+              <p class="font-editorial text-2xl font-bold text-ink">En actualización</p>
+              <div class="w-full h-2 bg-white rounded-full overflow-hidden">
+                <div class="h-full bg-forest rounded-full" style="width: 65%"></div>
+              </div>
+              <!-- EDITABLE: Meta trimestral -->
+              <p class="text-xs text-ink-muted">Meta trimestral · Ciclo 2026</p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-sand-light border border-sand-border space-y-3">
+              <p class="text-xs font-bold uppercase tracking-wider text-forest">CVs y asesorías laborales</p>
+              <!-- EDITABLE: Cifra de CVs y asesorías -->
+              <p class="font-editorial text-2xl font-bold text-ink">En actualización</p>
+              <div class="w-full h-2 bg-white rounded-full overflow-hidden">
+                <div class="h-full bg-forest rounded-full" style="width: 50%"></div>
+              </div>
+              <!-- EDITABLE: Estado de talleres -->
+              <p class="text-xs text-ink-muted">Talleres activos · Inscripción abierta</p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-sand-light border border-sand-border space-y-3">
+              <p class="text-xs font-bold uppercase tracking-wider text-forest">Horas de banco de tiempo</p>
+              <!-- EDITABLE: Horas acumuladas -->
+              <p class="font-editorial text-2xl font-bold text-ink">En actualización</p>
+              <div class="w-full h-2 bg-white rounded-full overflow-hidden">
+                <div class="h-full bg-forest rounded-full" style="width: 75%"></div>
+              </div>
+              <!-- EDITABLE: Red de voluntarios -->
+              <p class="text-xs text-ink-muted">Voluntariado activo · Red local</p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-sand-light border border-sand-border space-y-3">
+              <p class="text-xs font-bold uppercase tracking-wider text-forest">Kits de insumos entregados</p>
+              <!-- EDITABLE: Cantidad de kits entregados -->
+              <p class="font-editorial text-2xl font-bold text-ink">En actualización</p>
+              <div class="w-full h-2 bg-white rounded-full overflow-hidden">
+                <div class="h-full bg-forest rounded-full" style="width: 60%"></div>
+              </div>
+              <p class="text-xs text-ink-muted">Alimentos, ropa y útiles escolares</p>
+            </div>
+          </div>
+
+          <!-- Espacios integrados de forma natural para testimonios de la comunidad -->
+          <!-- EDITABLE: Reemplaza estos relatos cuando se recopilen testimonios autorizados -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+            <blockquote class="p-6 sm:p-7 rounded-2xl bg-white border border-sand-border shadow-card space-y-3">
+              <p class="text-ink italic leading-relaxed">
+                “El acompañamiento para armar mi currículum y perderle el miedo a la computadora me dio seguridad para postularme a nuevas oportunidades.”
+              </p>
+              <footer class="text-xs font-semibold text-ink-muted">
+                — Participante comunitaria · Taller de Capacitación y CV
+              </footer>
+            </blockquote>
+
+            <blockquote class="p-6 sm:p-7 rounded-2xl bg-white border border-sand-border shadow-card space-y-3">
+              <p class="text-ink italic leading-relaxed">
+                “Compartir un par de horas a la semana enseñando herramientas digitales me permitió conocer vecinos extraordinarios y aprender de sus propios oficios.”
+              </p>
+              <footer class="text-xs font-semibold text-ink-muted">
+                — Voluntario local · Banco de Tiempo Comunitario
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SECCIÓN 7: TRANSPARENCIA & EQUIPO RESPONSABLE
+           A dónde se destina lo recaudado y quiénes están detrás del proyecto.
+           ================================================================= -->
+      <section id="transparencia" class="paper-texture py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-y border-sand-border">
+        <div class="max-w-6xl mx-auto space-y-12">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-forest bg-white px-3.5 py-1.5 rounded-full border border-sand-border">
+              Transparencia
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-ink mt-4">
+              Cuentas claras: a dónde va cada recurso
+            </h2>
+            <p class="text-ink-muted mt-3 text-base sm:text-lg">
+              La confianza es nuestra prioridad. Publicamos de forma abierta cómo se distribuyen los donativos en especie y aportaciones recibidas.
+            </p>
+          </div>
+
+          <!-- Gráfica Interactiva + Desglose de destino -->
+          <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-card border border-sand-border grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Visualización gráfica circular interactiva -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div class="relative w-56 h-56">
+                <svg viewBox="0 0 36 36" class="w-full h-full -rotate-90" role="img" aria-label="Gráfica ilustrativa de distribución transparente de recursos">
+                  <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#EBF3EA" stroke-width="3.8"></circle>
+                  <!-- Segmento 1: Capacitación y herramientas -->
+                  <circle id="chart-seg-1" cx="18" cy="18" r="15.915" fill="transparent" stroke="#2D5A27" stroke-width="3.8" stroke-dasharray="50 50" stroke-dashoffset="0" class="transition-all duration-500"></circle>
+                  <!-- Segmento 2: Insumos directos -->
+                  <circle id="chart-seg-2" cx="18" cy="18" r="15.915" fill="transparent" stroke="#D96B43" stroke-width="3.8" stroke-dasharray="35 65" stroke-dashoffset="-50" class="transition-all duration-500"></circle>
+                  <!-- Segmento 3: Operación y logística -->
+                  <circle id="chart-seg-3" cx="18" cy="18" r="15.915" fill="transparent" stroke="#8C6D46" stroke-width="3.8" stroke-dasharray="15 85" stroke-dashoffset="-85" class="transition-all duration-500"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+                  <span class="text-xs font-bold uppercase text-forest">Distribución</span>
+                  <span id="chart-center-label" class="font-editorial text-lg font-bold text-ink mt-0.5">100% Abierta</span>
+                </div>
+              </div>
+              <p class="text-xs text-ink-muted text-center mt-3">
+            <!-- Detalle por rubro con indicadores discretos -->
+            <!-- EDITABLE: Sustituye los porcentajes conforme al corte trimestral oficial -->
+            <div class="lg:col-span-7 space-y-4">
+              <div onclick="highlightSegment('Capacitación y talleres')" class="p-4 rounded-2xl bg-sand-light hover:bg-forest-soft/60 border border-sand-border transition cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-2.5 font-bold text-ink">
+                    <span class="w-3.5 h-3.5 rounded-full bg-forest"></span>
+                    Capacitación laboral y alfabetización digital
+                  </span>
+                  <!-- EDITABLE: Porcentaje rubro 1 -->
+                  <span class="text-xs font-semibold text-forest bg-white px-2.5 py-1 rounded-full border border-sand-border">En actualización</span>
+                </div>
+                <p class="text-sm text-ink-muted mt-1.5">Materiales didácticos, impresión de currículums, acceso a equipo de cómputo y conectividad para los talleres.</p>
+              </div>
+
+              <div onclick="highlightSegment('Insumos directos')" class="p-4 rounded-2xl bg-sand-light hover:bg-terracotta-soft/60 border border-sand-border transition cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-2.5 font-bold text-ink">
+                    <span class="w-3.5 h-3.5 rounded-full bg-terracotta"></span>
+                    Insumos básicos directos para familias
+                  </span>
+                  <!-- EDITABLE: Porcentaje rubro 2 -->
+                  <span class="text-xs font-semibold text-forest bg-white px-2.5 py-1 rounded-full border border-sand-border">En actualización</span>
+                </div>
+                <p class="text-sm text-ink-muted mt-1.5">Compra complementaria de alimentos no perecederos, paquetes escolares y prendas básicas.</p>
+              </div>
+
+              <div onclick="highlightSegment('Logística comunitaria')" class="p-4 rounded-2xl bg-sand-light hover:bg-sand transition cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-2.5 font-bold text-ink">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#8C6D46]"></span>
+                    Operación y logística comunitaria
+                  </span>
+                  <!-- EDITABLE: Porcentaje rubro 3 -->
+                  <span class="text-xs font-semibold text-forest bg-white px-2.5 py-1 rounded-full border border-sand-border">En actualización</span>
+                </div>
+                <p class="text-sm text-ink-muted mt-1.5">Traslado de donaciones, acondicionamiento del espacio de talleres y difusión local.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quiénes están detrás del proyecto (Equipo responsable con siluetas femeninas SVG animadas) -->
+          <div class="pt-4 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h3 class="text-2xl font-bold text-ink">Quiénes somos · Equipo responsable</h3>
+              <span class="text-xs font-medium text-ink-muted">Organización sin fines de lucro · Gestión comunitaria</span>
+            </div>
+
+            <!-- CAMBIO DE CONTENIDO: Nombres de las integrantes del equipo -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <!-- Integrante 1: Larissa Irina Llamas Rangel (Silueta femenina con cabello suelto ondulado) -->
+              <div class="team-card bg-white p-5 rounded-2xl border border-sand-border shadow-card text-center flex flex-col items-center">
+                <div class="team-avatar-wrapper w-20 h-20 rounded-full bg-forest-soft border-2 border-forest/25 flex items-center justify-center mb-3.5 shadow-sm overflow-hidden">
+                  <svg viewBox="0 0 100 100" class="w-full h-full" role="img" aria-label="Silueta femenina animada de Larissa Irina Llamas Rangel">
+                    <circle cx="50" cy="50" r="48" fill="#EBF3EA" />
+                    <!-- Silueta cabello largo ondulado -->
+                    <path d="M27 56 C25 31 35 19 50 19 C65 19 75 31 73 56 C73 67 69 73 64 74 L36 74 C31 73 27 67 27 56 Z" fill="#1F3F1B" />
+                    <!-- Hombros y blusa cálida -->
+                    <path d="M21 96 C23 79 35 73 50 73 C65 73 77 79 79 96 Z" fill="#2D5A27" />
+                    <path d="M41 73 L50 82 L59 73" fill="none" stroke="#F5F1E8" stroke-width="2.2" stroke-linecap="round" />
+                    <!-- Grupo cabeza animada -->
+                    <g class="avatar-head-group">
+                      <rect x="45" y="61" width="10" height="13" rx="4" fill="#F2D3B8" />
+                      <ellipse cx="50" cy="46" rx="14.5" ry="17.5" fill="#F7DEC8" />
+                      <!-- Flequillo suave -->
+                      <path d="M35.5 43 C37 29 45 25 54 26 C61 27 64.5 34 64.5 43 C61 36 55 34 49 35 C43 36 38 38 35.5 43 Z" fill="#1F3F1B" />
+                      <!-- Rasgos minimalistas -->
+                      <circle cx="44.5" cy="46" r="1.7" fill="#1E2923" />
+                      <circle cx="55.5" cy="46" r="1.7" fill="#1E2923" />
+                      <path d="M46 53.5 Q50 56.8 54 53.5" fill="none" stroke="#D96B43" stroke-width="2" stroke-linecap="round" />
+                    </g>
+                  </svg>
+                </div>
+                <p class="text-xs font-bold uppercase tracking-wider text-forest">Coordinación General</p>
+                <p class="font-bold text-ink text-base mt-1">Larissa Irina Llamas Rangel</p>
+                <p class="text-xs text-ink-muted mt-1">Cofundadora · Gestión y Alianzas</p>
+              </div>
+
+              <!-- Integrante 2: Genesis Sarahi Villa Abrego (Silueta femenina con chongo alto) -->
+              <div class="team-card bg-white p-5 rounded-2xl border border-sand-border shadow-card text-center flex flex-col items-center">
+                <div class="team-avatar-wrapper w-20 h-20 rounded-full bg-terracotta-soft border-2 border-terracotta/25 flex items-center justify-center mb-3.5 shadow-sm overflow-hidden">
+                  <svg viewBox="0 0 100 100" class="w-full h-full" role="img" aria-label="Silueta femenina animada de Genesis Sarahi Villa Abrego">
+                    <circle cx="50" cy="50" r="48" fill="#FCEEE9" />
+                    <!-- Hombros y blusa -->
+                    <path d="M21 96 C23 79 35 73 50 73 C65 73 77 79 79 96 Z" fill="#D96B43" />
+                    <path d="M42 74 Q50 81 58 74" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+                    <!-- Grupo cabeza animada -->
+                    <g class="avatar-head-group">
+                      <!-- Chongo superior estilizado -->
+                      <circle cx="50" cy="19" r="9.5" fill="#2D5A27" />
+                      <path d="M42 25 Q50 28 58 25" fill="none" stroke="#D96B43" stroke-width="2.2" stroke-linecap="round" />
+                      <rect x="45" y="61" width="10" height="13" rx="4" fill="#E9C2A3" />
+                      <!-- Silueta cabello recogido -->
+                      <path d="M34 45 C34 29 41 23 50 23 C59 23 66 29 66 45 Z" fill="#2D5A27" />
+                      <ellipse cx="50" cy="46.5" rx="14.5" ry="17" fill="#F3D1B6" />
+                      <path d="M35.5 42 C38 32 45 29 50 29 C55 29 62 32 64.5 42 C60 36 54 35 50 35 C46 35 40 36 35.5 42 Z" fill="#2D5A27" />
+                      <!-- Rasgos minimalistas -->
+                      <circle cx="44.5" cy="46.5" r="1.7" fill="#1E2923" />
+                      <circle cx="55.5" cy="46.5" r="1.7" fill="#1E2923" />
+                      <path d="M46 53.5 Q50 56.8 54 53.5" fill="none" stroke="#C05832" stroke-width="2" stroke-linecap="round" />
+                    </g>
+                  </svg>
+                </div>
+                <p class="text-xs font-bold uppercase tracking-wider text-forest">Capacitación y Talleres</p>
+                <p class="font-bold text-ink text-base mt-1">Genesis Sarahi Villa Abrego</p>
+                <p class="text-xs text-ink-muted mt-1">Cofundadora · Programas Educativos</p>
+              </div>
+
+              <!-- Integrante 3: Ivanna Plaza Chavira (Silueta femenina con corte bob moderno) -->
+              <div class="team-card bg-white p-5 rounded-2xl border border-sand-border shadow-card text-center flex flex-col items-center">
+                <div class="team-avatar-wrapper w-20 h-20 rounded-full bg-sand border-2 border-sand-border flex items-center justify-center mb-3.5 shadow-sm overflow-hidden">
+                  <svg viewBox="0 0 100 100" class="w-full h-full" role="img" aria-label="Silueta femenina animada de Ivanna Plaza Chavira">
+                    <circle cx="50" cy="50" r="48" fill="#F5F1E8" />
+                    <!-- Silueta corte bob a los hombros -->
+                    <path d="M30 48 C30 28 38 21 50 21 C62 21 70 28 70 48 L72 62 C66 64 62 63 60 61 L40 61 C38 63 34 64 28 62 Z" fill="#1E2923" />
+                    <!-- Hombros y blusa -->
+                    <path d="M21 96 C23 79 35 73 50 73 C65 73 77 79 79 96 Z" fill="#3D7A37" />
+                    <circle cx="50" cy="79" r="2" fill="#F5F1E8" />
+                    <!-- Grupo cabeza animada -->
+                    <g class="avatar-head-group">
+                      <rect x="45" y="61" width="10" height="13" rx="4" fill="#F2D3B8" />
+                      <ellipse cx="50" cy="46.5" rx="14.2" ry="17" fill="#F7DEC8" />
+                      <path d="M35.5 43 C37 31 44 27 51 28 C58 29 63 33 64.5 43 C60 36 53 34 46 36 C41 37 38 40 35.5 43 Z" fill="#1E2923" />
+                      <!-- Rasgos minimalistas -->
+                      <circle cx="44.5" cy="46.5" r="1.7" fill="#1E2923" />
+                      <circle cx="55.5" cy="46.5" r="1.7" fill="#1E2923" />
+                      <path d="M46 53.5 Q50 56.8 54 53.5" fill="none" stroke="#D96B43" stroke-width="2" stroke-linecap="round" />
+                    </g>
+                  </svg>
+                </div>
+                <p class="text-xs font-bold uppercase tracking-wider text-forest">Vinculación Comunitaria</p>
+                <p class="font-bold text-ink text-base mt-1">Ivanna Plaza Chavira</p>
+                <p class="text-xs text-ink-muted mt-1">Cofundadora · Banco de Tiempo</p>
+              </div>
+
+              <!-- Integrante 4: Lizet Monroy Gallardo (Silueta femenina con media coleta / diadema) -->
+              <div class="team-card bg-white p-5 rounded-2xl border border-sand-border shadow-card text-center flex flex-col items-center">
+                <div class="team-avatar-wrapper w-20 h-20 rounded-full bg-forest-soft border-2 border-forest/25 flex items-center justify-center mb-3.5 shadow-sm overflow-hidden">
+                  <svg viewBox="0 0 100 100" class="w-full h-full" role="img" aria-label="Silueta femenina animada de Lizet Monroy Gallardo">
+                    <circle cx="50" cy="50" r="48" fill="#EBF3EA" />
+                    <!-- Silueta cabello largo lacio -->
+                    <path d="M31 46 C31 28 39 20 50 20 C61 20 69 28 69 46 L70 72 L30 72 Z" fill="#2D5A27" />
+                    <!-- Hombros y blusa -->
+                    <path d="M21 96 C23 79 35 73 50 73 C65 73 77 79 79 96 Z" fill="#8C6D46" />
+                    <path d="M43 73 L50 81 L57 73" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+                    <!-- Grupo cabeza animada -->
+                    <g class="avatar-head-group">
+                      <rect x="45" y="61" width="10" height="13" rx="4" fill="#E9C2A3" />
+                      <ellipse cx="50" cy="46.5" rx="14.2" ry="17" fill="#F3D1B6" />
+                      <!-- Diadema terracota minimalista -->
+                      <path d="M36 39 Q50 28 64 39" fill="none" stroke="#D96B43" stroke-width="3" stroke-linecap="round" />
+                      <path d="M36 41 C38 31 44 28 50 28 C56 28 62 31 64 41 C59 35 54 34 50 34 C46 34 41 35 36 41 Z" fill="#2D5A27" />
+                      <!-- Rasgos minimalistas -->
+                      <circle cx="44.5" cy="46.5" r="1.7" fill="#1E2923" />
+                      <circle cx="55.5" cy="46.5" r="1.7" fill="#1E2923" />
+                      <path d="M46 53.5 Q50 56.8 54 53.5" fill="none" stroke="#D96B43" stroke-width="2" stroke-linecap="round" />
+                    </g>
+                  </svg>
+                </div>
+                <p class="text-xs font-bold uppercase tracking-wider text-forest">Recursos y Rendición</p>
+                <p class="font-bold text-ink text-base mt-1">Lizet Monroy Gallardo</p>
+                <p class="text-xs text-ink-muted mt-1">Cofundadora · Transparencia</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SECCIÓN 8: SÚMATE
+           Formulario interactivo de voluntariado y donación + datos de contacto.
+           ================================================================= -->
+      <section id="sumate" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <!-- Información de contacto y compromiso -->
+          <div class="lg:col-span-5 space-y-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-forest bg-forest-soft px-3.5 py-1.5 rounded-full">
+              Súmate hoy
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-ink leading-tight">
+              Tu tiempo, talento o donativo abre una puerta
+            </h2>
+            <p class="text-ink-muted leading-relaxed">
+            <!-- Datos de contacto integrados de manera orgánica -->
+            <!-- EDITABLE: Actualiza aquí correo, teléfono y punto comunitario -->
+            <div class="p-6 rounded-2xl bg-sand-light border border-sand-border space-y-4">
+              <h3 class="font-bold text-ink text-lg">Contacto directo</h3>
+              <div class="space-y-3 text-sm text-ink-muted">
+                <p class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-forest shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  <!-- EDITABLE: Correo institucional -->
+                  <span><strong class="text-ink">Correo:</strong> contacto@raicesdeoportunidad.org</span>
+                </p>
+                <p class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-forest shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                  <!-- EDITABLE: Teléfono o WhatsApp comunitario -->
+                  <span><strong class="text-ink">Teléfono / WhatsApp:</strong> Atención vía formulario o cita previa</span>
+                </p>
+                <p class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-forest shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  <!-- EDITABLE: Dirección o sede comunitaria -->
+                  <span><strong class="text-ink">Punto comunitario:</strong> Sede local · Horarios por confirmar al registrarte</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulario interactivo con pestañas (Donación / Voluntariado) -->
+          <div class="lg:col-span-7">
+            <div class="bg-sand-light rounded-3xl p-6 sm:p-8 border border-sand-border shadow-card">
+              <!-- Pestañas seleccionables -->
+              <div class="grid grid-cols-2 gap-2 p-1.5 bg-white rounded-2xl border border-sand-border mb-6" role="tablist">
+                <button type="button" id="tab-donar" onclick="selectTab('donar')" role="tab" aria-selected="true" class="py-2.5 px-4 rounded-xl text-sm font-bold bg-terracotta text-white transition cursor-pointer">
+                  Quiero hacer una donación
+                </button>
+                <button type="button" id="tab-voluntario" onclick="selectTab('voluntario')" role="tab" aria-selected="false" class="py-2.5 px-4 rounded-xl text-sm font-semibold text-ink-muted hover:text-ink transition cursor-pointer">
+                  Voluntariado / Apoyo
+                </button>
+              </div>
+
+              <form id="sumate-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                <input type="hidden" id="form-tipo" value="Donación" />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="nombre" class="block text-xs font-bold uppercase tracking-wider text-ink mb-1.5">Nombre completo *</label>
+                    <input type="text" id="nombre" required placeholder="Ej. Ana López" class="w-full px-4 py-3 rounded-xl bg-white border border-sand-border text-sm text-ink focus:outline-none focus:border-forest" />
+                  </div>
+                  <div>
+                    <label for="contacto" class="block text-xs font-bold uppercase tracking-wider text-ink mb-1.5">Correo o teléfono *</label>
+                    <input type="text" id="contacto" required placeholder="Ej. ana@correo.com" class="w-full px-4 py-3 rounded-xl bg-white border border-sand-border text-sm text-ink focus:outline-none focus:border-forest" />
+                  </div>
+                </div>
+
+                <!-- Campo dinámico según pestaña -->
+                <div id="campo-donacion">
+                  <label for="tipo-donacion" class="block text-xs font-bold uppercase tracking-wider text-ink mb-1.5">¿Qué deseas donar?</label>
+                  <select id="tipo-donacion" class="w-full px-4 py-3 rounded-xl bg-white border border-sand-border text-sm text-ink focus:outline-none focus:border-forest">
+                    <option value="Alimentos no perecederos">Despensa / Alimentos no perecederos</option>
+                    <option value="Ropa y calzado en buen estado">Ropa y calzado en buen estado</option>
+                    <option value="Útiles escolares y libros">Útiles escolares y libros</option>
+                    <option value="Equipo de cómputo para talleres">Equipo de cómputo para alfabetización digital</option>
+                    <option value="Aportación económica transparente">Aportación económica para talleres</option>
+                  </select>
+                </div>
+
+                <div id="campo-voluntariado" class="hidden">
+                  <label for="area-voluntariado" class="block text-xs font-bold uppercase tracking-wider text-ink mb-1.5">¿Cómo te gustaría participar?</label>
+                  <select id="area-voluntariado" class="w-full px-4 py-3 rounded-xl bg-white border border-sand-border text-sm text-ink focus:outline-none focus:border-forest">
+                    <option value="Taller de creación de CV y entrevistas">Impartir taller de CV y entrevistas</option>
+                    <option value="Alfabetización digital básica">Enseñar computación e internet básico</option>
+                    <option value="Banco de tiempo (oficios o idiomas)">Compartir habilidad en el Banco de Tiempo</option>
+                    <option value="Asesoría financiera o legal gratuita">Brindar asesoría básica gratuita</option>
+                    <option value="Busco inscribirme a un taller o apoyo">Busco capacitación o apoyo para mi familia</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="mensaje" class="block text-xs font-bold uppercase tracking-wider text-ink mb-1.5">Mensaje o disponibilidad de horario</label>
+                  <textarea id="mensaje" rows="3" placeholder="Cuéntanos brevemente qué días puedes colaborar o cómo podemos ayudarte..." class="w-full px-4 py-3 rounded-xl bg-white border border-sand-border text-sm text-ink focus:outline-none focus:border-forest"></textarea>
+                </div>
+
+                <button type="submit" id="submit-btn" class="w-full py-3.5 px-6 rounded-full bg-terracotta hover:bg-terracotta-hover text-white font-semibold text-sm sm:text-base shadow-soft transition cursor-pointer">
+                  Enviar registro de donación
+                </button>
+              </form>
+
+              <!-- Mensaje de confirmación accesible (sin alert) -->
+              <div id="form-feedback" class="hidden mt-5 p-4 rounded-2xl bg-forest-soft border border-forest/30 text-forest-dark text-sm">
+                <p class="font-bold">¡Gracias por dar este paso con Raíces de Oportunidad!</p>
+                <p id="feedback-detail" class="mt-1 text-ink-muted"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         SECCIÓN 9: PIE DE PÁGINA
+         Redes sociales, aviso de organización sin fines de lucro y enlaces legales.
+         =================================================================== -->
+    <footer class="bg-forest-dark text-white/90 pt-14 pb-10 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto space-y-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/15">
+          <!-- Identidad y aviso sin fines de lucro -->
+          <div class="md:col-span-6 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-forest-light text-white flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-9m0 0c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6zm0 0c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6z"/></svg>
+              </span>
+              <span class="font-editorial font-bold text-xl text-white">Raíces de Oportunidad</span>
+            </div>
+            <p class="text-sm text-white/80 max-w-md leading-relaxed">
+              Organización sin fines de lucro comprometida con el <strong>Objetivo de Desarrollo Sostenible 1: Fin de la pobreza</strong>. Ayudar no es lástima, es compartir oportunidades.
+            </p>
+          </div>
+
+          <!-- Navegación rápida -->
+          <div class="md:col-span-3 space-y-2.5 text-sm">
+            <p class="font-bold text-white uppercase tracking-wider text-xs">Secciones</p>
+            <ul class="space-y-1.5 text-white/75">
+              <li><a href="#proposito" class="hover:text-white transition">Nuestro propósito</a></li>
+              <li><a href="#como-ayudamos" class="hover:text-white transition">Cómo ayudamos</a></li>
+              <li><a href="#impacto" class="hover:text-white transition">Impacto comunitario</a></li>
+              <li><a href="#transparencia" class="hover:text-white transition">Transparencia</a></li>
+            </ul>
+          </div>
+
+          <!-- Redes sociales y enlaces legales -->
+          <div class="md:col-span-3 space-y-3 text-sm">
+            <p class="font-bold text-white uppercase tracking-wider text-xs">Comunidad y Legal</p>
+            <!-- CAMBIO DE CONTENIDO: Agrega los enlaces reales de redes sociales -->
+            <div class="flex items-center gap-3">
+              <a href="#sumate" aria-label="Instagram de Raíces de Oportunidad" class="w-9 h-9 rounded-full bg-white/10 hover:bg-terracotta flex items-center justify-center transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              </a>
+              <a href="#sumate" aria-label="Facebook de Raíces de Oportunidad" class="w-9 h-9 rounded-full bg-white/10 hover:bg-terracotta flex items-center justify-center transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+              </a>
+            </div>
+            <ul class="space-y-1.5 text-xs text-white/75 pt-1">
+              <li><button type="button" onclick="openLegalModal('privacidad')" class="hover:text-white underline cursor-pointer">Aviso de Privacidad</button></li>
+              <li><button type="button" onclick="openLegalModal('transparencia')" class="hover:text-white underline cursor-pointer">Política de Transparencia</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Créditos del equipo -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/70">
+          <p>© <span id="current-year">2026</span> Raíces de Oportunidad · Iniciativa sin fines de lucro (ODS 1).</p>
+          <p class="text-center sm:text-right">
+            Equipo: Larissa Irina Llamas Rangel · Genesis Sarahi Villa Abrego · Ivanna Plaza Chavira · Lizet Monroy Gallardo
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       MODAL MULTIMEDIA: CÁPSULA DE VIDEO SIMULADA
+       ===================================================================== -->
+  <div id="video-modal" class="hidden fixed inset-0 z-50 bg-ink/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-sand-border">
+      <div class="p-4 sm:p-5 bg-sand-light border-b border-sand-border flex items-center justify-between">
+        <h3 id="video-modal-title" class="font-bold text-ink text-base sm:text-lg">Cápsula: ¿Cómo funciona el Banco de Tiempo?</h3>
+        <button onclick="closeVideoModal()" class="p-1.5 rounded-lg hover:bg-white text-ink cursor-pointer" aria-label="Cerrar video">✕</button>
+      </div>
+      <div class="p-6 sm:p-8 bg-forest-dark text-white text-center space-y-5">
+        <div class="w-16 h-16 rounded-full bg-terracotta/90 mx-auto flex items-center justify-center animate-pulse">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <p class="font-editorial text-xl sm:text-2xl">“Cuando compartes lo que sabes, multiplicas las oportunidades de toda tu comunidad.”</p>
+        <p class="text-sm text-white/80 max-w-md mx-auto">
+          [Espacio multimedia listo para insertar el video testimonial o cápsula explicativa del equipo en formato MP4 o enlace institucional].
+        </p>
+        <div class="w-full max-w-md mx-auto bg-white/20 h-1.5 rounded-full overflow-hidden">
+          <div class="bg-terracotta h-full w-2/3 rounded-full"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL LEGAL (AVISO DE PRIVACIDAD Y TRANSPARENCIA)
+       ===================================================================== -->
+  <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-ink/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-sand-border space-y-4">
+      <div class="flex items-center justify-between border-b border-sand-border pb-3">
+        <h3 id="legal-title" class="font-bold text-ink text-lg">Aviso de Privacidad</h3>
+        <button onclick="closeLegalModal()" class="p-1 rounded-lg hover:bg-sand text-ink cursor-pointer" aria-label="Cerrar ventana legal">✕</button>
+      </div>
+      <p id="legal-body" class="text-sm text-ink-muted leading-relaxed">
+        Los datos personales proporcionados en el formulario de contacto se utilizan exclusivamente para coordinar donaciones en especie, talleres comunitarios y actividades del banco de tiempo, sin fines lucrativos ni comerciales.
+      </p>
+      <div class="text-right pt-2">
+        <button onclick="closeLegalModal()" class="px-5 py-2 rounded-full bg-forest text-white text-sm font-semibold cursor-pointer">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT DE INTERACTIVIDAD
+       ===================================================================== -->
+  <script>
+    // Actualizar año automáticamente
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Alternar entre Sitio Web Completo y Panel Moodboard
+    function switchView(view) {
+      const siteEl = document.getElementById('website-simulation');
+      const moodEl = document.getElementById('moodboard-panel');
+      const btnSite = document.getElementById('btn-view-site');
+      const btnMood = document.getElementById('btn-view-moodboard');
+
+      if (view === 'moodboard') {
+        siteEl.classList.add('hidden');
+        moodEl.classList.remove('hidden');
+        btnMood.className = 'px-3 py-1 rounded-full bg-white text-forest-dark font-semibold transition cursor-pointer';
+        btnSite.className = 'px-3 py-1 rounded-full bg-forest text-white/90 hover:bg-forest-light font-medium transition cursor-pointer';
+      } else {
+        moodEl.classList.add('hidden');
+        siteEl.classList.remove('hidden');
+        btnSite.className = 'px-3 py-1 rounded-full bg-white text-forest-dark font-semibold transition cursor-pointer';
+        btnMood.className = 'px-3 py-1 rounded-full bg-forest text-white/90 hover:bg-forest-light font-medium transition cursor-pointer';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Menú móvil
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Pestañas del formulario Súmate (Donar vs Voluntariado/Apoyo)
+    function selectTab(mode) {
+      const tabDonar = document.getElementById('tab-donar');
+      const tabVol = document.getElementById('tab-voluntario');
+      const campoDon = document.getElementById('campo-donacion');
+      const campoVol = document.getElementById('campo-voluntariado');
+      const formTipo = document.getElementById('form-tipo');
+      const submitBtn = document.getElementById('submit-btn');
+
+      if (mode === 'donar') {
+        tabDonar.className = 'py-2.5 px-4 rounded-xl text-sm font-bold bg-terracotta text-white transition cursor-pointer';
+        tabDonar.setAttribute('aria-selected', 'true');
+        tabVol.className = 'py-2.5 px-4 rounded-xl text-sm font-semibold text-ink-muted hover:text-ink transition cursor-pointer';
+        tabVol.setAttribute('aria-selected', 'false');
+        campoDon.classList.remove('hidden');
+        campoVol.classList.add('hidden');
+        formTipo.value = 'Donación';
+        submitBtn.textContent = 'Enviar registro de donación';
+      } else {
+        tabVol.className = 'py-2.5 px-4 rounded-xl text-sm font-bold bg-terracotta text-white transition cursor-pointer';
+        tabVol.setAttribute('aria-selected', 'true');
+        tabDonar.className = 'py-2.5 px-4 rounded-xl text-sm font-semibold text-ink-muted hover:text-ink transition cursor-pointer';
+        tabDonar.setAttribute('aria-selected', 'false');
+        campoVol.classList.remove('hidden');
+        campoDon.classList.add('hidden');
+        formTipo.value = 'Voluntariado o Solicitud de Taller';
+        submitBtn.textContent = 'Enviar solicitud de participación';
+      }
+    }
+
+    // Envío simulado del formulario
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const tipo = document.getElementById('form-tipo').value;
+      const detalle = tipo === 'Donación'
+        ? document.getElementById('tipo-donacion').value
+        : document.getElementById('area-voluntariado').value;
+
+      const feedback = document.getElementById('form-feedback');
+      const feedbackDetail = document.getElementById('feedback-detail');
+      feedbackDetail.textContent = `Hola ${nombre}, registramos tu interés en "${tipo}" (${detalle}). Nos pondremos en contacto contigo muy pronto.`;
+      feedback.classList.remove('hidden');
+      e.target.reset();
+    }
+
+    // Interacción en gráfica de transparencia
+    function highlightSegment(label) {
+      document.getElementById('chart-center-label').textContent = label;
+    }
+
+    // Modales multimedia y legales
+    function openVideoModal() {
+      document.getElementById('video-modal').classList.remove('hidden');
+    }
+    function closeVideoModal() {
+      document.getElementById('video-modal').classList.add('hidden');
+    }
+    function openLegalModal(type) {
+      const title = document.getElementById('legal-title');
+      const body = document.getElementById('legal-body');
+      if (type === 'transparencia') {
+        title.textContent = 'Política de Transparencia';
+        body.textContent = 'Raíces de Oportunidad opera como iniciativa sin fines de lucro. Todos los donativos en especie y recursos destinados a capacitación se documentan y publican periódicamente para consulta abierta de la comunidad.';
+      } else {
+        title.textContent = 'Aviso de Privacidad';
+        body.textContent = 'Los datos personales proporcionados en el formulario de contacto se utilizan exclusivamente para coordinar donaciones en especie, talleres comunitarios y actividades del banco de tiempo, sin fines lucrativos ni comerciales.';
+      }
+      document.getElementById('legal-modal').classList.remove('hidden');
+    }
+    function closeLegalModal() {
+      document.getElementById('legal-modal').classList.add('hidden');
+    }
+
+    // Descargar el código HTML completo para abrir localmente
+    function downloadCode() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'raices-de-oportunidad-ods1.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
